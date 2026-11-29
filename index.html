@@ -1,0 +1,2238 @@
+﻿Fjs
+───
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شیمی‌یار هشتم — آزمون‌ساز آفلاین فصل اول سمپاد</title>
+  <style>
+    /* ==========================================================================
+       ۱. متغیرهای رنگی و تم‌های قابل انتخاب (کاملاً آفلاین و بدون وابستگی خارجی)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #eef3f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      /* تم پیش‌فرض: زمردی (Emerald) */
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --accent-ring: rgba(5, 150, 105, 0.16);
+
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+
+      --shadow-card: 0 14px 32px -12px rgba(15, 23, 42, 0.09);
+      --shadow-sm: 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    html[data-accent="royal"] {
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --accent-ring: rgba(29, 78, 216, 0.16);
+    }
+
+    html[data-accent="indigo"] {
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --accent-ring: rgba(79, 70, 229, 0.16);
+    }
+
+    html[data-accent="amber"] {
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fffbeb;
+      --accent-border: #fde68a;
+      --accent-ring: rgba(217, 119, 6, 0.18);
+    }
+
+    /* ==========================================================================
+       ۲. استایل‌های پایه و چیدمان کلی
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", "IRANSansX", "IRANSans", Tahoma, "Segoe UI", sans-serif;
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-canvas) 45%, #e2e8f0 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 18px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-weight: 700;
+    }
+
+    /* هدر بالا */
+    .top-header {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 18px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px var(--accent-ring);
+    }
+
+    .brand-titles h1 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .brand-titles p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bank-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .accent-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .accent-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .accent-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .accent-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .accent-swatch.active {
+      border-color: var(--text-primary);
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px #ffffff inset;
+    }
+
+    .accent-swatch[data-accent-choice="emerald"] { background: #059669; }
+    .accent-swatch[data-accent-choice="royal"] { background: #1d4ed8; }
+    .accent-swatch[data-accent-choice="indigo"] { background: #4f46e5; }
+    .accent-swatch[data-accent-choice="amber"] { background: #d97706; }
+
+    /* بخش‌های صفحه */
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+      animation: viewFade 0.2s ease;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       ۳. استایل استاندارد و متعادل دکمه‌ها
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 14px -6px var(--accent-ring);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-muted);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .btn-lg {
+      height: 48px;
+      padding: 0 28px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+    }
+
+    /* ==========================================================================
+       ۴. صفحه تنظیمات آزمون
+       ========================================================================== */
+    .setup-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 680px) {
+      .setup-card {
+        padding: 20px 18px;
+      }
+    }
+
+    .setup-head {
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .setup-head h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .setup-head p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      min-width: 48px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preset-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field:focus,
+    .select-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .input-field:disabled {
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .hint-text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .suggested-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .untimed-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .untimed-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .setup-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .error-banner {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--danger);
+      min-height: 22px;
+    }
+
+    /* ==========================================================================
+       ۵. نمای تک‌سوالی آزمون (Single Question Per Page)
+       ========================================================================== */
+    .exam-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 680px) {
+      .exam-card {
+        padding: 20px 16px;
+      }
+    }
+
+    .exam-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .chip-index {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip-topic {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chip-type {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .timer-pill {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.urgent {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* نوار پیمایش سوالات */
+    .navigator-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      margin-bottom: 20px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .nav-q-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+
+    .nav-q-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-q-btn.answered {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-q-btn.current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* صورت سوال و نمودار SVG اختیاری */
+    .question-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .question-stem {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.95;
+      flex: 1;
+    }
+
+    .hint-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #78350f;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hint-panel.open {
+      display: block;
+    }
+
+    .chart-box {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    /* ناحیه پاسخ‌دهی (چهارگزینه‌ای یا پاسخ کوتاه عددی) */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 800;
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .choice-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.selected .choice-badge {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .short-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .short-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .short-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 400px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .short-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .saved-feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    /* نوار دکمه‌های پایین هر سوال */
+    .exam-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .middle-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       ۶. کارنامه جامع و پاسخنامه تشریحی همه سوالات
+       ========================================================================== */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .summary-top h2 {
+      font-size: 1.26rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .summary-top p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1040px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.verdict-correct {
+      border-color: var(--success-border);
+    }
+
+    .review-card.verdict-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .review-card.verdict-skipped {
+      border-color: var(--warning-border);
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .verdict-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .verdict-pill.correct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .verdict-pill.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .verdict-pill.skipped {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .review-stem {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.9;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .answer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .answer-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .answer-box small {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .explanation-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-size: 0.94rem;
+      line-height: 1.9;
+    }
+
+    .explanation-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    /* فوتر ثابت */
+    .app-footer {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-footer strong {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- هدر برنامه -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">۸</div>
+        <div class="brand-titles">
+          <h1>شیمی‌یار هشتم — آزمون‌ساز آفلاین فصل اول سمپاد</h1>
+          <p>انواع محلول‌ها و مخلوط‌ها، امولسیون، درصد جرمی، ppm، نمودار و معادله انحلال‌پذیری</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="bank-badge" id="bankBadge">۱۰۰۰ سوال آفلاین</span>
+        <div class="accent-group" title="انتخاب تم رنگی">
+          <span class="accent-title">تم:</span>
+          <button type="button" class="accent-swatch active" data-accent-choice="emerald" aria-label="تم زمردی"></button>
+          <button type="button" class="accent-swatch" data-accent-choice="royal" aria-label="تم آبی سلطنتی"></button>
+          <button type="button" class="accent-swatch" data-accent-choice="indigo" aria-label="تم نیلی"></button>
+          <button type="button" class="accent-swatch" data-accent-choice="amber" aria-label="تم کهربایی"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         صفحه ۱: تنظیمات آزمون
+         ====================================================================== -->
+    <main id="setupScreen" class="screen active">
+      <section class="setup-card">
+        <div class="setup-head">
+          <h2>تنظیمات آزمون</h2>
+          <p>تعداد سوالات، مبحث و زمان آزمون را تعیین کنید. زمان پیشنهادی به‌صورت خودکار محاسبه می‌شود و قابل تغییر یا حذف است.</p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- ستون راست: تعداد سوالات و مبحث -->
+          <div class="panel-box">
+            <div>
+              <label class="field-label" for="questionCountInput">تعداد سوالات (۱ تا ۱۰۰۰)</label>
+              <div class="preset-row" id="presetBar">
+                <button type="button" class="preset-btn" data-count="10">۱۰</button>
+                <button type="button" class="preset-btn" data-count="15">۱۵</button>
+                <button type="button" class="preset-btn selected" data-count="20">۲۰</button>
+                <button type="button" class="preset-btn" data-count="30">۳۰</button>
+                <button type="button" class="preset-btn" data-count="50">۵۰</button>
+              </div>
+              <input type="number" id="questionCountInput" class="input-field" min="1" max="1000" value="20" />
+              <div class="hint-text">می‌توانید هر عدد صحیح بین ۱ تا ۱۰۰۰ را وارد کنید.</div>
+            </div>
+
+            <div>
+              <label class="field-label" for="topicSelect">مبحث آزمون</label>
+              <select id="topicSelect" class="select-field">
+                <option value="ALL">همه مباحث (جامع فصل اول سمپاد و وزارتی)</option>
+                <option value="MIXTURES_SOLUTIONS">انواع محلول‌ها، مخلوط‌ها و امولسیون</option>
+                <option value="MASS_PERCENT_PPM">درصد جرمی و غلظت ppm</option>
+                <option value="SOLUBILITY_GRAPH">انحلال‌پذیری و نمودار انحلال‌پذیری</option>
+                <option value="SOLUBILITY_EQUATION">معادله انحلال‌پذیری و رسوب‌گیری</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ستون چپ: زمان پیشنهادی، زمان دلخواه و حالت بدون محدودیت -->
+          <div class="panel-box">
+            <div>
+              <label class="field-label" for="customTimeInput">زمان آزمون (دقیقه)</label>
+              <input type="number" id="customTimeInput" class="input-field" min="1" max="3000" value="30" />
+              <div class="hint-text">زمان دلخواه خود را وارد کنید یا از زمان پیشنهادی استفاده نمایید.</div>
+            </div>
+
+            <div class="suggested-box">
+              <span id="suggestedTimeText">زمان پیشنهادی: ۳۰ دقیقه (میانگین ۱.۵ دقیقه به ازای هر سوال)</span>
+              <button type="button" class="btn btn-soft btn-sm" id="applySuggestedBtn">اعمال پیشنهادی</button>
+            </div>
+
+            <label class="untimed-box" for="unlimitedTimeCheck">
+              <input type="checkbox" id="unlimitedTimeCheck" />
+              <span>بدون محدودیت زمانی (تمرین آزاد بدون شمارش معکوس)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setup-bottom-bar">
+          <div class="error-banner" id="setupErrorText"></div>
+          <button type="button" class="btn btn-primary btn-lg" id="startExamBtn">شروع آزمون</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         صفحه ۲: برگزاری آزمون (هر سوال در یک صفحه مستقل)
+         ====================================================================== -->
+    <section id="examScreen" class="screen">
+      <div class="exam-card">
+        <div class="exam-header-bar">
+          <div class="meta-tags">
+            <span class="chip chip-index" id="qIndexChip">سوال ۱ از ۲۰</span>
+            <span class="chip chip-topic" id="qTopicChip">مبحث</span>
+            <span class="chip chip-type" id="qTypeChip">چندگزینه‌ای</span>
+          </div>
+          <div class="timer-pill" id="timerPill">زمان باقیمانده: ۳۰:۰۰</div>
+        </div>
+
+        <div class="navigator-strip" id="navigatorStrip" aria-label="ناوبری سریع سوالات"></div>
+
+        <div class="question-card">
+          <div class="question-top">
+            <div class="question-stem" id="questionStemText"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="hintToggleBtn">راهنما</button>
+          </div>
+          <div class="hint-panel" id="hintPanelText"></div>
+          <div class="chart-box" id="questionChartBox" style="display: none;"></div>
+        </div>
+
+        <div id="answerContainer"></div>
+
+        <div class="exam-actions-bar">
+          <button type="button" class="btn btn-secondary" id="prevQuestionBtn">سوال قبلی</button>
+
+          <div class="middle-actions">
+            <button type="button" class="btn btn-secondary" id="clearAnswerBtn">پاک کردن پاسخ</button>
+            <button type="button" class="btn btn-dark" id="finishExamBtn">پایان آزمون</button>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="nextQuestionBtn">سوال بعدی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         صفحه ۳: کارنامه جامع و پاسخنامه تشریحی همه سوالات
+         ====================================================================== -->
+    <section id="reportScreen" class="screen">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div>
+            <h2>کارنامه و تحلیل کامل آزمون</h2>
+            <p id="reportSubtitleText">وضعیت پاسخ شما، پاسخ صحیح و راه‌حل تشریحی تک‌تک سوالات</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="restartExamBtn">شروع آزمون جدید</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="statScore" style="color: var(--accent);">۰ / ۰</div>
+            <div class="stat-lbl">امتیاز خام</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statPercent" style="color: var(--text-primary);">۰٪</div>
+            <div class="stat-lbl">درصد موفقیت</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statCorrect" style="color: var(--success);">۰</div>
+            <div class="stat-lbl">پاسخ درست</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statWrong" style="color: var(--danger);">۰</div>
+            <div class="stat-lbl">پاسخ نادرست</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statSkipped" style="color: var(--warning);">۰</div>
+            <div class="stat-lbl">بدون پاسخ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statDuration" style="color: var(--text-secondary);">۰۰:۰۰</div>
+            <div class="stat-lbl">زمان سپری‌شده</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewListContainer"></div>
+    </section>
+
+    <!-- فوتر برنامه -->
+    <footer class="app-footer">
+      <strong>تهیه کننده:محمدرضا نصیریان</strong> — شیمی‌یار هشتم (آزمون‌ساز آفلاین فصل اول سمپاد)
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         ثابت‌ها و توابع کمکی عددی و رشته‌ای
+         ====================================================================== */
+      const TOPIC_LABELS = {
+        MIXTURES_SOLUTIONS: "انواع محلول‌ها، مخلوط‌ها و امولسیون",
+        MASS_PERCENT_PPM: "درصد جرمی و غلظت ppm",
+        SOLUBILITY_GRAPH: "انحلال‌پذیری و نمودار انحلال‌پذیری",
+        SOLUBILITY_EQUATION: "معادله انحلال‌پذیری و رسوب‌گیری"
+      };
+
+      const TYPE_LABELS = {
+        MCQ: "چندگزینه‌ای",
+        SHORT: "پاسخ کوتاه عددی"
+      };
+
+      const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+
+      function fa(value) {
+        return String(value).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+      }
+
+      function formatClock(seconds) {
+        const safe = Math.max(0, Math.floor(seconds));
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return `${fa(String(mins).padStart(2, "0"))}:${fa(String(secs).padStart(2, "0"))}`;
+      }
+
+      function normalizeNumberText(str) {
+        if (typeof str !== "string") return "";
+        const faMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9" };
+        const arMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+        return str
+          .trim()
+          .replace(/[۰-۹]/g, (c) => faMap[c])
+          .replace(/[٠-٩]/g, (c) => arMap[c])
+          .replace(/٫/g, ".")
+          .replace(/،/g, ".")
+          .replace(/\s+/g, "");
+      }
+
+      function rotateChoices(list, offset) {
+        const len = list.length;
+        const shift = ((offset % len) + len) % len;
+        return list.map((_, i) => list[(i + shift) % len]);
+      }
+
+      /* ======================================================================
+         رسم نمودار انحلال‌پذیری SVG تمیز و کاملاً آفلاین
+         ====================================================================== */
+      function buildSolubilityCurveSvg(curveA, curveB, labelA, labelB, pointMarker) {
+        const width = 500;
+        const height = 240;
+        const padL = 56;
+        const padR = 26;
+        const padT = 22;
+        const padB = 40;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+
+        const maxTemp = 100;
+        const maxSol = 140;
+
+        const xPos = (t) => padL + (t / maxTemp) * plotW;
+        const yPos = (s) => padT + plotH - (s / maxSol) * plotH;
+
+        let gridParts = "";
+        for (let t = 0; t <= 100; t += 20) {
+          const x = xPos(t).toFixed(1);
+          gridParts += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-dasharray="4,4" />`;
+          gridParts += `<text x="${x}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11" fill="#475569">${fa(t)}°</text>`;
+        }
+        for (let s = 0; s <= 140; s += 20) {
+          const y = yPos(s).toFixed(1);
+          gridParts += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4,4" />`;
+          gridParts += `<text x="${padL - 8}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#475569">${fa(s)}</text>`;
+        }
+
+        const polyA = curveA.map((pt) => `${xPos(pt[0]).toFixed(1)},${yPos(pt[1]).toFixed(1)}`).join(" ");
+        const tailA = curveA[curveA.length - 1];
+
+        let curveBSvg = "";
+        if (Array.isArray(curveB) && curveB.length > 1) {
+          const polyB = curveB.map((pt) => `${xPos(pt[0]).toFixed(1)},${yPos(pt[1]).toFixed(1)}`).join(" ");
+          const tailB = curveB[curveB.length - 1];
+          curveBSvg = `
+            <polyline fill="none" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="6,3" points="${polyB}" />
+            <text x="${(xPos(tailB[0]) - 6).toFixed(1)}" y="${(yPos(tailB[1]) + 15).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0d9488">${labelB || "B"}</text>
+          `;
+        }
+
+        let markerSvg = "";
+        if (pointMarker) {
+          const mx = xPos(pointMarker.t).toFixed(1);
+          const my = yPos(pointMarker.s).toFixed(1);
+          markerSvg = `
+            <circle cx="${mx}" cy="${my}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+            <text x="${(Number(mx) + 8).toFixed(1)}" y="${(Number(my) - 7).toFixed(1)}" font-size="11" font-weight="bold" fill="#dc2626">${pointMarker.label}</text>
+          `;
+        }
+
+        return `
+          <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="max-width:100%;height:auto;display:block;">
+            ${gridParts}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="1.8" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="1.8" />
+            <polyline fill="none" stroke="#0f4c81" stroke-width="2.8" points="${polyA}" />
+            <text x="${(xPos(tailA[0]) - 6).toFixed(1)}" y="${(yPos(tailA[1]) - 8).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0f4c81">${labelA || "A"}</text>
+            ${curveBSvg}
+            ${markerSvg}
+            <text x="${(padL + plotW / 2).toFixed(1)}" y="${height - 4}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">دما (درجه سلسیوس)</text>
+            <text x="14" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a" transform="rotate(-90 14 ${(padT + plotH / 2).toFixed(1)})">انحلال‌پذیری (g / 100g آب)</text>
+          </svg>
+        `;
+      }
+
+      /* ======================================================================
+         تولید بانک ۱۰۰۰ سوالی فصل اول شیمی هشتم سمپاد
+         ====================================================================== */
+      function createQuestionBank() {
+        const bank = [];
+
+        function add(q) {
+          bank.push({
+            id: bank.length + 1,
+            topic: q.topic,
+            type: q.type || "MCQ",
+            styleTag: q.styleTag,
+            text: q.text,
+            hint: q.hint,
+            svg: q.svg || null,
+            options: q.options || null,
+            correctIndex: typeof q.correctIndex === "number" ? q.correctIndex : null,
+            acceptedValues: q.acceptedValues || null,
+            displayRightAnswer: q.displayRightAnswer,
+            explanation: q.explanation
+          });
+        }
+
+        // ۱. معادله انحلال‌پذیری و رسوب‌گیری (۲۶۰ سوال)
+        for (let i = 0; i < 260; i++) {
+          const mode = i % 4;
+
+          if (mode === 0) {
+            // محاسبه مقدار رسوب از معادله خطی S = aθ + b
+            const a = Number((0.4 + (i % 6) * 0.2).toFixed(1));
+            const b = 15 + (i % 7) * 5;
+            const theta = 20 + (i % 7) * 10;
+            const water = 50 + (i % 4) * 50;
+            const sol100 = Number((a * theta + b).toFixed(1));
+            const maxDissolved = Number(((sol100 * water) / 100).toFixed(2));
+            const extra = 6 + (i % 6) * 3;
+            const added = Number((maxDissolved + extra).toFixed(2));
+            const precip = Number((added - maxDissolved).toFixed(2));
+
+            const exp = `گام ۱: در دمای <span class="ltr">${fa(theta)}°C</span> داریم: <span class="ltr">S = (${fa(a)} × ${fa(theta)}) + ${fa(b)} = ${fa(sol100)}g</span> در <span class="ltr">100g</span> آب.<br>گام ۲: حداکثر نمک قابل حل در <span class="ltr">${fa(water)}g</span> آب برابر <span class="ltr">${fa(sol100)} × (${fa(water)} ÷ 100) = ${fa(maxDissolved)}g</span> است.<br>گام ۳: مقدار نمک حل‌نشده (رسوب) = <span class="ltr">${fa(added)} − ${fa(maxDissolved)} = ${fa(precip)}g</span>.`;
+
+            if (i % 8 === 0) {
+              add({
+                topic: "SOLUBILITY_EQUATION",
+                type: "SHORT",
+                styleTag: "سمپاد / معادله انحلال‌پذیری",
+                text: `معادله انحلال‌پذیری یک نمک <span class="ltr">S = ${fa(a)}θ + ${fa(b)}</span> است (<span class="ltr">S</span> بر حسب گرم در <span class="ltr">100g</span> آب و <span class="ltr">θ</span> دما بر حسب <span class="ltr">°C</span>). اگر <span class="ltr">${fa(added)}g</span> از این نمک را در <span class="ltr">${fa(water)}g</span> آب در دمای <span class="ltr">${fa(theta)}°C</span> بریزیم، چند گرم رسوب تشکیل می‌شود؟ (کد ${fa(i + 1)})`,
+                hint: `مقدار θ را در معادله قرار دهید تا S به دست آید، سپس ظرفیت را در جرم آب داده شده حساب کنید.`,
+                acceptedValues: [String(precip)],
+                displayRightAnswer: `${fa(precip)} گرم`,
+                explanation: exp
+              });
+            } else {
+              const rightOpt = `${fa(precip)} گرم رسوب تشکیل می‌شود`;
+              const opts = rotateChoices([
+                rightOpt,
+                `${fa(maxDissolved)} گرم رسوب تشکیل می‌شود و محلول سیرنشده است`,
+                `محلول کاملاً سیرشده است و هیچ رسوبی تشکیل نمی‌شود`,
+                `${fa(Number((precip + 5).toFixed(2)))} گرم رسوب تشکیل می‌شود`
+              ], i);
+
+              add({
+                topic: "SOLUBILITY_EQUATION",
+                type: "MCQ",
+                styleTag: "سمپاد / معادله انحلال‌پذیری",
+                text: `معادله انحلال‌پذیری یک نمک <span class="ltr">S = ${fa(a)}θ + ${fa(b)}</span> است (<span class="ltr">S</span> بر حسب گرم در <span class="ltr">100g</span> آب و <span class="ltr">θ</span> دما بر حسب <span class="ltr">°C</span>). اگر <span class="ltr">${fa(added)}g</span> از این نمک را در <span class="ltr">${fa(water)}g</span> آب در دمای <span class="ltr">${fa(theta)}°C</span> بریزیم، وضعیت چگونه است؟ (کد ${fa(i + 1)})`,
+                hint: `ابتدا S را در دمای داده شده محاسبه کنید و با مقدار نمک ریخته‌شده مقایسه نمایید.`,
+                options: opts,
+                correctIndex: opts.indexOf(rightOpt),
+                displayRightAnswer: rightOpt,
+                explanation: exp
+              });
+            }
+          } else if (mode === 1) {
+            // رسوب‌گیری هنگام سرد کردن از روی معادله S = aθ + b
+            const a = Number((0.6 + (i % 5) * 0.2).toFixed(1));
+            const b = 10 + (i % 6) * 5;
+            const tHigh = 60 + (i % 3) * 10;
+            const tLow = 20;
+            const water = 100 + (i % 4) * 50;
+            const sHigh = Number((a * tHigh + b).toFixed(1));
+            const sLow = Number((a * tLow + b).toFixed(1));
+            const diff100 = Number((sHigh - sLow).toFixed(1));
+            const precip = Number(((diff100 * water) / 100).toFixed(2));
+
+            const rightOpt = `${fa(precip)} گرم`;
+            const opts = rotateChoices([
+              rightOpt,
+              `${fa(diff100)} گرم`,
+              `${fa(Number((precip + 8).toFixed(2)))} گرم`,
+              `${fa(Number((sLow * water / 100).toFixed(2)))} گرم`
+            ], i + 1);
+
+            add({
+              topic: "SOLUBILITY_EQUATION",
+              type: "MCQ",
+              styleTag: "مستر دبیر / رسوب‌گیری خطی",
+              text: `با توجه به معادله انحلال‌پذیری <span class="ltr">S = ${fa(a)}θ + ${fa(b)}</span>، اگر محلول سیرشده‌ای از این نمک در <span class="ltr">${fa(water)}g</span> آب را از دمای <span class="ltr">${fa(tHigh)}°C</span> تا <span class="ltr">${fa(tLow)}°C</span> سرد کنیم، چند گرم رسوب تشکیل می‌شود؟ (کد ${fa(i + 1)})`,
+              hint: `انحلال‌پذیری را در دو دما بیابید، اختلاف را در ۱۰۰ گرم آب حساب کنید و به جرم آب موجود تعمیم دهید.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `در <span class="ltr">${fa(tHigh)}°C</span> انحلال‌پذیری <span class="ltr">${fa(sHigh)}g</span> و در <span class="ltr">${fa(tLow)}°C</span> برابر <span class="ltr">${fa(sLow)}g</span> در <span class="ltr">100g</span> آب است. کاهش انحلال‌پذیری در <span class="ltr">100g</span> آب برابر <span class="ltr">${fa(diff100)}g</span> است؛ پس در <span class="ltr">${fa(water)}g</span> آب مقدار <span class="ltr">${fa(precip)}g</span> رسوب می‌دهد.`
+            });
+          } else if (mode === 2) {
+            // دمای برابری انحلال‌پذیری دو نمک از روی معادله‌ها
+            const tEqual = 20 + (i % 7) * 10;
+            const a1 = Number((0.9 + (i % 4) * 0.2).toFixed(1));
+            const a2 = Number((0.2 + (i % 3) * 0.2).toFixed(1));
+            const sEqual = 40 + (i % 5) * 10;
+            const b1 = Number((sEqual - a1 * tEqual).toFixed(1));
+            const b2 = Number((sEqual - a2 * tEqual).toFixed(1));
+
+            const rightOpt = `${fa(tEqual)} درجه سلسیوس`;
+            const opts = rotateChoices([
+              rightOpt,
+              `${fa(tEqual + 15)} درجه سلسیوس`,
+              `${fa(sEqual)} درجه سلسیوس`,
+              `${fa(Math.max(5, tEqual - 10))} درجه سلسیوس`
+            ], i + 2);
+
+            add({
+              topic: "SOLUBILITY_EQUATION",
+              type: "MCQ",
+              styleTag: "سمپاد / تقاطع معادلات",
+              text: `معادله انحلال‌پذیری دو نمک <span class="ltr">A</span> و <span class="ltr">B</span> به ترتیب <span class="ltr">S<sub>A</sub> = ${fa(a1)}θ + ${fa(b1)}</span> و <span class="ltr">S<sub>B</sub> = ${fa(a2)}θ + ${fa(b2)}</span> است. در چه دمایی انحلال‌پذیری این دو نمک با یکدیگر برابر می‌شود؟ (کد ${fa(i + 1)})`,
+              hint: `دو عبارت را مساوی یکدیگر قرار دهید و θ را حل کنید.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `با مساوی قرار دادن دو معادله: <span class="ltr">${fa(a1)}θ + ${fa(b1)} = ${fa(a2)}θ + ${fa(b2)}</span> ⇒ <span class="ltr">${fa(Number((a1 - a2).toFixed(1)))}θ = ${fa(Number((b2 - b1).toFixed(1)))}</span> ⇒ <span class="ltr">θ = ${fa(tEqual)}°C</span>.`
+            });
+          } else {
+            // استخراج معادله از دو نقطه و محاسبه انحلال‌پذیری در دمای سوم
+            const t1 = 10 + (i % 3) * 10;
+            const t2 = t1 + 30;
+            const slope = Number((0.5 + (i % 4) * 0.5).toFixed(1));
+            const intercept = 15 + (i % 5) * 5;
+            const s1 = Number((slope * t1 + intercept).toFixed(1));
+            const s2 = Number((slope * t2 + intercept).toFixed(1));
+            const t3 = t2 + 20;
+            const s3 = Number((slope * t3 + intercept).toFixed(1));
+
+            const rightOpt = `معادله <span class="ltr">S = ${fa(slope)}θ + ${fa(intercept)}</span> و انحلال‌پذیری <span class="ltr">${fa(s3)}g</span>`;
+            const opts = rotateChoices([
+              rightOpt,
+              `معادله <span class="ltr">S = ${fa(slope)}θ + ${fa(s1)}</span> و انحلال‌پذیری <span class="ltr">${fa(Number((s3 + 10).toFixed(1)))}g</span>`,
+              `معادله <span class="ltr">S = ${fa(Number((slope * 2).toFixed(1)))}θ + ${fa(intercept)}</span> و انحلال‌پذیری <span class="ltr">${fa(s2)}g</span>`,
+              `معادله <span class="ltr">S = ${fa(slope)}θ − ${fa(intercept)}</span> و انحلال‌پذیری <span class="ltr">${fa(Math.max(10, Number((s3 - 15).toFixed(1))))}g</span>`
+            ], i + 3);
+
+            add({
+              topic: "SOLUBILITY_EQUATION",
+              type: "MCQ",
+              styleTag: "مستر دبیر / استخراج معادله",
+              text: `انحلال‌پذیری یک نمک به صورت خطی با دما تغییر می‌کند و در دماهای <span class="ltr">${fa(t1)}°C</span> و <span class="ltr">${fa(t2)}°C</span> به ترتیب برابر <span class="ltr">${fa(s1)}g</span> و <span class="ltr">${fa(s2)}g</span> در <span class="ltr">100g</span> آب است. معادله انحلال‌پذیری و مقدار آن در دمای <span class="ltr">${fa(t3)}°C</span> کدام است؟ (کد ${fa(i + 1)})`,
+              hint: `شیب خط برابر تغییر S تقسیم بر تغییر θ است؛ سپس مقدار b را با جایگذاری یک نقطه بیابید.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `شیب خط: <span class="ltr">a = (${fa(s2)} − ${fa(s1)}) ÷ (${fa(t2)} − ${fa(t1)}) = ${fa(slope)}</span>. با جایگذاری در نقطه اول: <span class="ltr">b = ${fa(intercept)}</span>. پس معادله <span class="ltr">S = ${fa(slope)}θ + ${fa(intercept)}</span> است و در <span class="ltr">${fa(t3)}°C</span> داریم <span class="ltr">S = ${fa(s3)}g</span>.`
+            });
+          }
+        }
+
+        // ۲. انحلال‌پذیری و نمودار انحلال‌پذیری (۲۵۰ سوال)
+        for (let i = 0; i < 250; i++) {
+          const baseA = 20 + (i % 5) * 5;
+          const stepA = 15 + (i % 4) * 5;
+          const curveA = [
+            [0, baseA],
+            [20, baseA + stepA],
+            [40, baseA + stepA * 2],
+            [60, baseA + stepA * 3],
+            [80, baseA + stepA * 4]
+          ];
+          const baseB = 28 + (i % 4) * 5;
+          const curveB = [
+            [0, baseB],
+            [20, baseB + 3],
+            [40, baseB + 6],
+            [60, baseB + 9],
+            [80, baseB + 12]
+          ];
+
+          const mode = i % 3;
+
+          if (mode === 0) {
+            const tIdx = 1 + (i % 3); // 20, 40, 60
+            const tVal = curveA[tIdx][0];
+            const satVal = curveA[tIdx][1];
+            const posMode = i % 3; // 0: زیر نمودار، 1: روی نمودار، 2: بالای نمودار
+            const ptS = posMode === 0 ? satVal - 10 : (posMode === 1 ? satVal : satVal + 10);
+            const svg = buildSolubilityCurveSvg(curveA, curveB, "نمک A", "نمک B", {
+              t: tVal,
+              s: ptS,
+              label: `M (${fa(tVal)}°, ${fa(ptS)}g)`
+            });
+
+            const rightOpt = posMode === 0
+              ? `محلول سیرنشده است و ${fa(10)} گرم دیگر نمک A در آن حل می‌شود`
+              : (posMode === 1
+                ? `محلول دقیقاً سیرشده است و ظرفیت انحلال تکمیل شده است`
+                : `محلول سیرشده است و ${fa(10)} گرم نمک A به صورت رسوب باقی می‌ماند`);
+
+            const opts = rotateChoices([
+              rightOpt,
+              `محلول سیرنشده است و ${fa(25)} گرم دیگر نمک A حل می‌کند`,
+              `نقطه M نشان‌دهنده انحلال‌پذیری نمک B در دمای ${fa(tVal)}°C است`,
+              `در این دما انحلال‌پذیری نمک B از نمک A بیشتر است`
+            ], i);
+
+            add({
+              topic: "SOLUBILITY_GRAPH",
+              type: "MCQ",
+              styleTag: "سمپاد / تحلیل نمودار",
+              text: `با توجه به نمودار انحلال‌پذیری در <span class="ltr">100g</span> آب، وضعیت نقطه <span class="ltr">M</span> برای نمک <span class="ltr">A</span> چگونه است؟ (کد ${fa(i + 1)})`,
+              hint: `مقدار متناظر با نقطه M را با مقدار منحنی نمک A در همان دما مقایسه کنید.`,
+              svg,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `در دمای <span class="ltr">${fa(tVal)}°C</span> ظرفیت انحلال نمک <span class="ltr">A</span> برابر <span class="ltr">${fa(satVal)}g</span> است. نقطه <span class="ltr">M</span> در مقدار <span class="ltr">${fa(ptS)}g</span> قرار دارد؛ بنابراین: ${rightOpt}.`
+            });
+          } else if (mode === 1) {
+            const sLowA = curveA[1][1]; // 20°C
+            const sHighA = curveA[3][1]; // 60°C
+            const water = 50 + (i % 4) * 50;
+            const precip = Number((((sHighA - sLowA) * water) / 100).toFixed(1));
+            const svg = buildSolubilityCurveSvg(curveA, curveB, "نمک A", "نمک B", null);
+
+            const rightOpt = `${fa(precip)} گرم`;
+            const opts = rotateChoices([
+              rightOpt,
+              `${fa(sHighA - sLowA)} گرم`,
+              `${fa(Number((precip + 10).toFixed(1)))} گرم`,
+              `${fa(Number((sLowA * water / 100).toFixed(1)))} گرم`
+            ], i + 1);
+
+            add({
+              topic: "SOLUBILITY_GRAPH",
+              type: "MCQ",
+              styleTag: "وزارتی و تکمیلی / رسوب نموداری",
+              text: `مطابق نمودار، اگر محلول سیرشده نمک <span class="ltr">A</span> در <span class="ltr">${fa(water)}g</span> آب را از دمای <span class="ltr">60°C</span> تا <span class="ltr">20°C</span> سرد کنیم، چند گرم رسوب تشکیل می‌شود؟ (کد ${fa(i + 1)})`,
+              hint: `اختلاف انحلال‌پذیری در دو دما را از روی نمودار بخوانید و با تناسب به جرم آب موجود تبدیل کنید.`,
+              svg,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `انحلال‌پذیری نمک <span class="ltr">A</span> از <span class="ltr">${fa(sHighA)}g</span> در <span class="ltr">60°C</span> به <span class="ltr">${fa(sLowA)}g</span> در <span class="ltr">20°C</span> می‌رسد (اختلاف <span class="ltr">${fa(sHighA - sLowA)}g</span> در <span class="ltr">100g</span> آب). در <span class="ltr">${fa(water)}g</span> آب مقدار <span class="ltr">${fa(precip)}g</span> رسوب تشکیل می‌شود.`
+            });
+          } else {
+            const isDecreaseCase = i % 2 === 0;
+            const rightOpt = isDecreaseCase
+              ? `کاهش فشار گاز روی محلول و افزایش دمای محلول`
+              : `افزایش فشار گاز روی محلول و کاهش دمای محلول`;
+
+            const opts = rotateChoices([
+              rightOpt,
+              `افزایش دمای محلول و افزایش فشار گاز روی محلول`,
+              `کاهش دمای محلول و کاهش فشار گاز روی محلول`,
+              `افزایش فشار روی محلول جامد در آب`
+            ], i + 2);
+
+            add({
+              topic: "SOLUBILITY_GRAPH",
+              type: "MCQ",
+              styleTag: "وزارتی / عوامل مؤثر بر انحلال‌پذیری",
+              text: isDecreaseCase
+                ? `کدام تغییر زیر همواره باعث <u>کاهش</u> انحلال‌پذیری یک گاز در آب می‌شود؟ (کد ${fa(i + 1)})`
+                : `کدام تغییر زیر همواره باعث <u>افزایش</u> انحلال‌پذیری یک گاز در آب می‌شود؟ (کد ${fa(i + 1)})`,
+              hint: `انحلال‌پذیری گازها با افزایش دما کم و با افزایش فشار زیاد می‌شود.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `انحلال‌پذیری گازها در مایعات با افزایش دما کاهش و با افزایش فشار افزایش می‌یابد؛ بنابراین ${rightOpt} پاسخ درست است.`
+            });
+          }
+        }
+
+        // ۳. درصد جرمی و غلظت ppm (۲۵۰ سوال)
+        for (let i = 0; i < 250; i++) {
+          const kind = i % 3;
+
+          if (kind === 0) {
+            const solute = 10 + (i % 15) * 2;
+            const waterA = 40 + ((i * 3) % 10) * 10;
+            const waterB = ((i * 5) % 6) * 20;
+            const totalMass = solute + waterA + waterB;
+            const pct = Number(((solute / totalMass) * 100).toFixed(2));
+
+            const exp = `جرم کل محلول = <span class="ltr">${fa(solute)} + ${fa(waterA)} + ${fa(waterB)} = ${fa(totalMass)}g</span>. درصد جرمی = <span class="ltr">(${fa(solute)} ÷ ${fa(totalMass)}) × 100 = ${fa(pct)}٪</span>.`;
+
+            if (i % 9 === 0) {
+              add({
+                topic: "MASS_PERCENT_PPM",
+                type: "SHORT",
+                styleTag: "وزارتی / محاسبه درصد جرمی",
+                text: `اگر <span class="ltr">${fa(solute)}g</span> نمک را در <span class="ltr">${fa(waterA)}g</span> آب حل کرده و سپس <span class="ltr">${fa(waterB)}g</span> آب دیگر اضافه کنیم، درصد جرمی محلول نهایی چند درصد می‌شود؟ (کد ${fa(i + 1)})`,
+                hint: `جرم حل‌شونده را بر جرم کل محلول تقسیم کرده و در ۱۰۰ ضرب کنید.`,
+                acceptedValues: [String(pct)],
+                displayRightAnswer: `${fa(pct)}٪`,
+                explanation: exp
+              });
+            } else {
+              const rightOpt = `${fa(pct)}٪`;
+              const opts = rotateChoices([
+                rightOpt,
+                `${fa(Number(((solute / (waterA + waterB)) * 100).toFixed(2)))}٪`,
+                `${fa(Number((pct + 4.5).toFixed(2)))}٪`,
+                `${fa(Number(Math.max(1, pct - 3.2).toFixed(2)))}٪`
+              ], i);
+
+              add({
+                topic: "MASS_PERCENT_PPM",
+                type: "MCQ",
+                styleTag: "وزارتی و تکمیلی / درصد جرمی",
+                text: `اگر <span class="ltr">${fa(solute)}g</span> نمک را در <span class="ltr">${fa(waterA)}g</span> آب حل کنیم و سپس <span class="ltr">${fa(waterB)}g</span> آب دیگر به آن بیفزاییم، درصد جرمی نمک در محلول نهایی کدام است؟ (کد ${fa(i + 1)})`,
+                hint: `در مخرج کسر درصد جرمی، مجموع جرم حل‌شونده و کل حلال قرار می‌گیرد.`,
+                options: opts,
+                correctIndex: opts.indexOf(rightOpt),
+                displayRightAnswer: rightOpt,
+                explanation: exp
+              });
+            }
+          } else if (kind === 1) {
+            const mg = Number((2 + (i % 20) * 1.5).toFixed(1));
+            const kg = Number((1 + (i % 6) * 0.5).toFixed(1));
+            const ppmVal = Number((mg / kg).toFixed(2));
+            const rightOpt = `${fa(ppmVal)} ppm`;
+
+            const opts = rotateChoices([
+              rightOpt,
+              `${fa(Number((ppmVal * 10).toFixed(2)))} ppm`,
+              `${fa(Number((mg * kg).toFixed(2)))} ppm`,
+              `${fa(Number((ppmVal / 2).toFixed(2)))} ppm`
+            ], i + 1);
+
+            add({
+              topic: "MASS_PERCENT_PPM",
+              type: "MCQ",
+              styleTag: "تکمیلی سمپاد / غلظت ppm",
+              text: `در نمونه‌ای به جرم <span class="ltr">${fa(kg)}kg</span> از آب آشامیدنی، <span class="ltr">${fa(mg)}mg</span> یون حل‌شده وجود دارد. غلظت این یون بر حسب <span class="ltr">ppm</span> کدام است؟ (کد ${fa(i + 1)})`,
+              hint: `غلظت ppm برابر است با میلی‌گرم حل‌شونده تقسیم بر کیلوگرم محلول.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `با توجه به رابطه <span class="ltr">ppm = جرم حل‌شونده (mg) ÷ جرم محلول (kg)</span> داریم: <span class="ltr">${fa(mg)} ÷ ${fa(kg)} = ${fa(ppmVal)} ppm</span>.`
+            });
+          } else {
+            const ppm = 15 + (i % 16) * 5;
+            const kg = 2 + (i % 5);
+            const totalMg = ppm * kg;
+            const totalG = Number((totalMg / 1000).toFixed(3));
+            const rightOpt = `${fa(totalG)} گرم`;
+
+            const opts = rotateChoices([
+              rightOpt,
+              `${fa(totalMg)} گرم`,
+              `${fa(Number((totalG * 10).toFixed(3)))} گرم`,
+              `${fa(Number((ppm / kg).toFixed(3)))} گرم`
+            ], i + 2);
+
+            add({
+              topic: "MASS_PERCENT_PPM",
+              type: "MCQ",
+              styleTag: "مستر دبیر / تبدیل واحد ppm",
+              text: `در <span class="ltr">${fa(kg)}kg</span> محلول با غلظت <span class="ltr">${fa(ppm)} ppm</span>، چند گرم ماده حل‌شونده وجود دارد؟ (کد ${fa(i + 1)})`,
+              hint: `ابتدا جرم را بر حسب میلی‌گرم بیابید و سپس با تقسیم بر ۱۰۰۰ به گرم تبدیل کنید.`,
+              options: opts,
+              correctIndex: opts.indexOf(rightOpt),
+              displayRightAnswer: rightOpt,
+              explanation: `جرم حل‌شونده بر حسب میلی‌گرم = <span class="ltr">${fa(ppm)} × ${fa(kg)} = ${fa(totalMg)}mg</span>. با تقسیم بر <span class="ltr">1000</span> برابر <span class="ltr">${fa(totalG)}g</span> می‌شود.`
+            });
+          }
+        }
+
+        // ۴. انواع محلول‌ها، مخلوط‌ها و امولسیون (۲۴۰ سوال)
+        const conceptTemplates = [
+          {
+            styleTag: "تکمیلی سمپاد / امولسیون",
+            text: "نقش اصلی «امولسیون‌کننده» (مانند لسیتین در سس مایونز) چیست؟",
+            hint: "به پایدار ماندن مخلوط دو مایع امتزاج‌ناپذیر مانند آب و روغن توجه کنید.",
+            right: "جلوگیری از جدا شدن و دوفازی شدن قطرات مایع پراکنده در محیط مایع دیگر و پایدار نگه داشتن امولسیون",
+            wrong: [
+              "تبدیل مخلوط دو مایع ناهمگن به یک ترکیب شیمیایی خالص جدید",
+              "تبخیر سریع آب و جامد کردن کامل مخلوط در دمای اتاق",
+              "کاهش چگالی حلال به صفر تا ذرات معلق شناور بمانند"
+            ],
+            explanation: "امولسیون مخلوطی از دو مایع امتزاج‌ناپذیر است و امولسیون‌کننده با ایجاد پیوند بین سطح قطرات و محیط، مانع جدایی سریع فازها و ناپایداری امولسیون می‌شود."
+          },
+          {
+            styleTag: "وزارتی و تکمیلی / امولسیون و مخلوط‌ها",
+            text: "کدام گزینه به ترتیب نمونه‌ای از «امولسیون»، «محلول همگن» و «مخلوط ناهمگن ته‌نشین‌شونده» است؟",
+            hint: "سس مایونز/شیر امولسیون است، آب‌نمک محلول همگن است و آب و ماسه ته‌نشین می‌شود.",
+            right: "سس مایونز — محلول اتانول در آب — مخلوط آب و ماسه",
+            wrong: [
+              "مخلوط آب و ماسه — سس مایونز — محلول اتانول در آب",
+              "محلول اتانول در آب — مخلوط آب و ماسه — سس مایونز",
+              "فولاد زنگ‌نزن — مخلوط آب و روغن بدون افزودنی — دوغ محلی بدون هم‌زدن"
+            ],
+            explanation: "سس مایونز یک امولسیون است، محلول اتانول در آب محلول همگن مایع در مایع است و مخلوط آب و ماسه سوسپانسیونی است که ذرات آن ته‌نشین می‌شوند."
+          },
+          {
+            styleTag: "وزارتی / حلال و حل‌شونده",
+            text: "در محلول حاصل از انحلال <span class=\"ltr\">35g</span> الکل مایع در <span class=\"ltr\">15g</span> آب مایع، کدام عبارت صحیح است؟",
+            hint: "وقتی هر دو جزء مایع هستند، جزء با مقدار بیشتر حلال محسوب می‌شود.",
+            right: "الکل حلال است و آب حل‌شونده محسوب می‌شود",
+            wrong: [
+              "آب همیشه حلال است حتی اگر مقدار آن کمتر باشد",
+              "هیچ‌یک حلال نیست زیرا هر دو مایع هستند",
+              "الکل و آب واکنش داده و رسوب جامد تشکیل می‌دهند"
+            ],
+            explanation: "در محلول‌هایی که حلال و حل‌شونده هم‌فاز هستند، جزئی که مقدار بیشتری دارد حلال و جزء دیگر حل‌شونده است؛ پس اینجا ۳۵ گرم الکل حلال است."
+          },
+          {
+            styleTag: "مستر دبیر / انواع محلول‌ها",
+            text: "کدام مورد زیر یک محلول جامد در جامد (آلیاژ) محسوب می‌شود؟",
+            hint: "آلیاژها محلول‌های همگن فلزی هستند.",
+            right: "برنج (محلول همگن مس و روی) یا طلای ۱۸ عیار",
+            wrong: [
+              "مخلوط خاک و سنگ‌ریزه",
+              "بخار آب در هوا",
+              "مخلوط آب و روغن زیتون"
+            ],
+            explanation: "آلیاژها محلول‌های همگن جامد در جامد هستند؛ مانند برنج (مس و روی) و طلای ۱۸ عیار."
+          }
+        ];
+
+        for (let i = 0; i < 240; i++) {
+          const tpl = conceptTemplates[i % conceptTemplates.length];
+          const opts = rotateChoices([tpl.right, tpl.wrong[0], tpl.wrong[1], tpl.wrong[2]], i);
+          add({
+            topic: "MIXTURES_SOLUTIONS",
+            styleTag: tpl.styleTag,
+            text: `${tpl.text} (کد ${fa(i + 1)})`,
+            hint: tpl.hint,
+            options: opts,
+            correctIndex: opts.indexOf(tpl.right),
+            displayRightAnswer: tpl.right,
+            explanation: tpl.explanation
+          });
+        }
+
+        return bank;
+      }
+
+      const QUESTION_BANK = createQuestionBank();
+
+      /* ======================================================================
+         وضعیت برنامه و مراجع DOM
+         ====================================================================== */
+      const state = {
+        questions: [],
+        answers: [],
+        currentIndex: 0,
+        unlimited: false,
+        totalSeconds: 0,
+        remainingSeconds: 0,
+        elapsedSeconds: 0,
+        timerId: null
+      };
+
+      const dom = {
+        bankBadge: document.getElementById("bankBadge"),
+        swatches: Array.from(document.querySelectorAll(".accent-swatch")),
+        setupScreen: document.getElementById("setupScreen"),
+        examScreen: document.getElementById("examScreen"),
+        reportScreen: document.getElementById("reportScreen"),
+        presetBar: document.getElementById("presetBar"),
+        questionCountInput: document.getElementById("questionCountInput"),
+        topicSelect: document.getElementById("topicSelect"),
+        customTimeInput: document.getElementById("customTimeInput"),
+        suggestedTimeText: document.getElementById("suggestedTimeText"),
+        applySuggestedBtn: document.getElementById("applySuggestedBtn"),
+        unlimitedTimeCheck: document.getElementById("unlimitedTimeCheck"),
+        setupErrorText: document.getElementById("setupErrorText"),
+        startExamBtn: document.getElementById("startExamBtn"),
+        qIndexChip: document.getElementById("qIndexChip"),
+        qTopicChip: document.getElementById("qTopicChip"),
+        qTypeChip: document.getElementById("qTypeChip"),
+        timerPill: document.getElementById("timerPill"),
+        navigatorStrip: document.getElementById("navigatorStrip"),
+        questionStemText: document.getElementById("questionStemText"),
+        hintToggleBtn: document.getElementById("hintToggleBtn"),
+        hintPanelText: document.getElementById("hintPanelText"),
+        questionChartBox: document.getElementById("questionChartBox"),
+        answerContainer: document.getElementById("answerContainer"),
+        prevQuestionBtn: document.getElementById("prevQuestionBtn"),
+        clearAnswerBtn: document.getElementById("clearAnswerBtn"),
+        finishExamBtn: document.getElementById("finishExamBtn"),
+        nextQuestionBtn: document.getElementById("nextQuestionBtn"),
+        reportSubtitleText: document.getElementById("reportSubtitleText"),
+        restartExamBtn: document.getElementById("restartExamBtn"),
+        statScore: document.getElementById("statScore"),
+        statPercent: document.getElementById("statPercent"),
+        statCorrect: document.getElementById("statCorrect"),
+        statWrong: document.getElementById("statWrong"),
+        statSkipped: document.getElementById("statSkipped"),
+        statDuration: document.getElementById("statDuration"),
+        reviewListContainer: document.getElementById("reviewListContainer")
+      };
+
+      dom.bankBadge.textContent = `${fa(QUESTION_BANK.length)} سوال آفلاین`;
+
+      /* ======================================================================
+         مدیریت تم و جابه‌جایی صفحات
+         ====================================================================== */
+      dom.swatches.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const choice = btn.getAttribute("data-accent-choice");
+          document.documentElement.setAttribute("data-accent", choice);
+          dom.swatches.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      function switchScreen(target) {
+        [dom.setupScreen, dom.examScreen, dom.reportScreen].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ======================================================================
+         زمان پیشنهادی و تنظیمات اولیه
+         ====================================================================== */
+      function getSuggestedMinutes(count) {
+        const safeCount = Math.max(1, Math.min(1000, Number(count) || 1));
+        return Math.max(1, Math.ceil(safeCount * 1.5));
+      }
+
+      function highlightPresets(val) {
+        const btns = Array.from(dom.presetBar.querySelectorAll(".preset-btn"));
+        btns.forEach((b) => b.classList.toggle("selected", Number(b.getAttribute("data-count")) === val));
+      }
+
+      function updateSuggestedTime(syncInput) {
+        const raw = parseInt(dom.questionCountInput.value, 10);
+        const count = Number.isFinite(raw) && raw >= 1 ? Math.min(1000, raw) : 20;
+        const suggested = getSuggestedMinutes(count);
+        dom.suggestedTimeText.textContent = `زمان پیشنهادی: ${fa(suggested)} دقیقه (میانگین ۱.۵ دقیقه به ازای هر سوال)`;
+        highlightPresets(raw);
+        if (syncInput && !dom.unlimitedTimeCheck.checked) {
+          dom.customTimeInput.value = String(suggested);
+        }
+      }
+
+      dom.presetBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        dom.questionCountInput.value = String(Number(btn.getAttribute("data-count")));
+        dom.setupErrorText.textContent = "";
+        updateSuggestedTime(true);
+      });
+
+      dom.questionCountInput.addEventListener("input", () => {
+        dom.setupErrorText.textContent = "";
+        updateSuggestedTime(true);
+      });
+
+      dom.applySuggestedBtn.addEventListener("click", () => {
+        dom.unlimitedTimeCheck.checked = false;
+        dom.customTimeInput.disabled = false;
+        updateSuggestedTime(true);
+      });
+
+      dom.unlimitedTimeCheck.addEventListener("change", () => {
+        const isUnlim = dom.unlimitedTimeCheck.checked;
+        dom.customTimeInput.disabled = isUnlim;
+        if (!isUnlim) {
+          updateSuggestedTime(true);
+        }
+      });
+
+      function pickRandomQuestions(list, count) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy.slice(0, count);
+      }
+
+      /* ======================================================================
+         شروع و مدیریت آزمون تک‌سوالی
+         ====================================================================== */
+      function startExam() {
+        dom.setupErrorText.textContent = "";
+        const count = parseInt(dom.questionCountInput.value, 10);
+        if (!Number.isFinite(count) || count < 1 || count > 1000) {
+          dom.setupErrorText.textContent = "لطفاً تعداد سوالات را بین ۱ تا ۱۰۰۰ وارد کنید.";
+          return;
+        }
+
+        const isUnlim = dom.unlimitedTimeCheck.checked;
+        let minutes = 0;
+        if (!isUnlim) {
+          minutes = parseInt(dom.customTimeInput.value, 10);
+          if (!Number.isFinite(minutes) || minutes < 1 || minutes > 3000) {
+            dom.setupErrorText.textContent = "لطفاً زمان آزمون را به دقیقه (حداقل ۱) وارد کنید یا حالت بدون محدودیت زمانی را انتخاب نمایید.";
+            return;
+          }
+        }
+
+        const topic = dom.topicSelect.value;
+        const pool = topic === "ALL"
+          ? QUESTION_BANK
+          : QUESTION_BANK.filter((q) => q.topic === topic);
+
+        const actualCount = Math.min(count, pool.length);
+        state.questions = pickRandomQuestions(pool, actualCount);
+        state.answers = new Array(actualCount).fill(null);
+        state.currentIndex = 0;
+        state.unlimited = isUnlim;
+        state.totalSeconds = isUnlim ? 0 : minutes * 60;
+        state.remainingSeconds = state.totalSeconds;
+        state.elapsedSeconds = 0;
+
+        clearInterval(state.timerId);
+        renderTimerDisplay();
+
+        state.timerId = setInterval(() => {
+          state.elapsedSeconds += 1;
+          if (!state.unlimited) {
+            state.remainingSeconds -= 1;
+            renderTimerDisplay();
+            if (state.remainingSeconds <= 0) {
+              clearInterval(state.timerId);
+              finishExam();
+            }
+          } else {
+            renderTimerDisplay();
+          }
+        }, 1000);
+
+        buildNavigatorStrip();
+        renderCurrentQuestion();
+        switchScreen(dom.examScreen);
+      }
+
+      function renderTimerDisplay() {
+        if (state.unlimited) {
+          dom.timerPill.textContent = `بدون محدودیت | سپری‌شده: ${formatClock(state.elapsedSeconds)}`;
+          dom.timerPill.classList.remove("urgent");
+          return;
+        }
+        dom.timerPill.textContent = `زمان باقیمانده: ${formatClock(state.remainingSeconds)}`;
+        dom.timerPill.classList.toggle("urgent", state.remainingSeconds <= 60);
+      }
+
+      function isAnswered(val) {
+        if (val === null || val === undefined) return false;
+        if (typeof val === "string") return val.trim() !== "";
+        return true;
+      }
+
+      function buildNavigatorStrip() {
+        dom.navigatorStrip.innerHTML = "";
+        state.questions.forEach((_, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-q-btn";
+          btn.textContent = fa(idx + 1);
+          btn.addEventListener("click", () => {
+            state.currentIndex = idx;
+            renderCurrentQuestion();
+          });
+          dom.navigatorStrip.appendChild(btn);
+        });
+      }
+
+      function syncNavigatorStrip() {
+        const btns = Array.from(dom.navigatorStrip.querySelectorAll(".nav-q-btn"));
+        btns.forEach((btn, idx) => {
+          btn.classList.toggle("current", idx === state.currentIndex);
+          btn.classList.toggle("answered", isAnswered(state.answers[idx]));
+        });
+        const currentBtn = btns[state.currentIndex];
+        if (currentBtn && currentBtn.scrollIntoView) {
+          currentBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      }
+
+      function renderCurrentQuestion() {
+        const total = state.questions.length;
+        const q = state.questions[state.currentIndex];
+        const currentAns = state.answers[state.currentIndex];
+
+        dom.qIndexChip.textContent = `سوال ${fa(state.currentIndex + 1)} از ${fa(total)}`;
+        dom.qTopicChip.textContent = TOPIC_LABELS[q.topic] || q.topic;
+        dom.qTypeChip.textContent = TYPE_LABELS[q.type] || "چندگزینه‌ای";
+        dom.questionStemText.innerHTML = q.text;
+
+        dom.hintPanelText.textContent = q.hint;
+        dom.hintPanelText.classList.remove("open");
+
+        if (q.svg) {
+          dom.questionChartBox.style.display = "flex";
+          dom.questionChartBox.innerHTML = q.svg;
+        } else {
+          dom.questionChartBox.style.display = "none";
+          dom.questionChartBox.innerHTML = "";
+        }
+
+        dom.answerContainer.innerHTML = "";
+
+        if (q.type === "SHORT") {
+          const box = document.createElement("div");
+          box.className = "short-box";
+
+          const lbl = document.createElement("label");
+          lbl.className = "field-label";
+          lbl.textContent = "پاسخ عددی خود را وارد و تایید کنید:";
+
+          const row = document.createElement("div");
+          row.className = "short-controls";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "short-input";
+          input.placeholder = "مثلاً: 12.5";
+          input.value = typeof currentAns === "string" ? currentAns : "";
+
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "btn btn-primary";
+          confirmBtn.textContent = "تایید پاسخ";
+
+          const feedback = document.createElement("div");
+          feedback.className = "saved-feedback";
+          feedback.textContent = isAnswered(currentAns) ? `پاسخ ثبت‌شده: ${fa(currentAns)}` : "";
+
+          confirmBtn.addEventListener("click", () => {
+            const trimmed = input.value.trim();
+            state.answers[state.currentIndex] = trimmed === "" ? null : trimmed;
+            feedback.textContent = trimmed === "" ? "" : `پاسخ ثبت‌شده: ${fa(trimmed)}`;
+            syncNavigatorStrip();
+          });
+
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              confirmBtn.click();
+            }
+          });
+
+          row.appendChild(input);
+          row.appendChild(confirmBtn);
+          box.appendChild(lbl);
+          box.appendChild(row);
+          box.appendChild(feedback);
+          dom.answerContainer.appendChild(box);
+        } else {
+          const list = document.createElement("div");
+          list.className = "choices-list";
+
+          q.options.forEach((optHtml, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (currentAns === idx ? " selected" : "");
+
+            const badge = document.createElement("span");
+            badge.className = "choice-badge";
+            badge.textContent = fa(idx + 1);
+
+            const span = document.createElement("span");
+            span.innerHTML = optHtml;
+
+            btn.appendChild(badge);
+            btn.appendChild(span);
+
+            btn.addEventListener("click", () => {
+              state.answers[state.currentIndex] = idx;
+              renderCurrentQuestion();
+            });
+
+            list.appendChild(btn);
+          });
+
+          dom.answerContainer.appendChild(list);
+        }
+
+        dom.prevQuestionBtn.disabled = state.currentIndex === 0;
+        dom.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? "پایان و کارنامه" : "سوال بعدی";
+
+        syncNavigatorStrip();
+      }
+
+      dom.hintToggleBtn.addEventListener("click", () => {
+        dom.hintPanelText.classList.toggle("open");
+      });
+
+      dom.prevQuestionBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderCurrentQuestion();
+        }
+      });
+
+      dom.clearAnswerBtn.addEventListener("click", () => {
+        state.answers[state.currentIndex] = null;
+        renderCurrentQuestion();
+      });
+
+      dom.nextQuestionBtn.addEventListener("click", () => {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          finishExam();
+        }
+      });
+
+      dom.finishExamBtn.addEventListener("click", finishExam);
+
+      /* ======================================================================
+         تصحیح، کارنامه و پاسخنامه تشریحی همه سوالات
+         ====================================================================== */
+      function evaluateQuestion(q, ans) {
+        if (!isAnswered(ans)) return "skipped";
+        if (q.type === "SHORT") {
+          const normUser = normalizeNumberText(String(ans));
+          const numUser = Number(normUser);
+          const matched = (q.acceptedValues || []).some((acc) => {
+            const normAcc = normalizeNumberText(String(acc));
+            if (normUser === normAcc) return true;
+            const numAcc = Number(normAcc);
+            if (Number.isFinite(numUser) && Number.isFinite(numAcc)) {
+              return Math.abs(numUser - numAcc) <= 0.03;
+            }
+            return false;
+          });
+          return matched ? "correct" : "wrong";
+        }
+        return ans === q.correctIndex ? "correct" : "wrong";
+      }
+
+      function finishExam() {
+        clearInterval(state.timerId);
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let skippedCount = 0;
+
+        dom.reviewListContainer.innerHTML = "";
+
+        state.questions.forEach((q, idx) => {
+          const ans = state.answers[idx];
+          const verdict = evaluateQuestion(q, ans);
+
+          let verdictLabel = "بدون پاسخ";
+          let userAnswerText = "پاسخی ثبت نشده است";
+
+          if (verdict === "correct") {
+            correctCount += 1;
+            verdictLabel = "پاسخ درست";
+          } else if (verdict === "wrong") {
+            wrongCount += 1;
+            verdictLabel = "پاسخ نادرست";
+          } else {
+            skippedCount += 1;
+          }
+
+          if (isAnswered(ans)) {
+            if (q.type === "SHORT") {
+              userAnswerText = fa(ans);
+            } else {
+              userAnswerText = `گزینه ${fa(ans + 1)}: ${q.options[ans].replace(/<[^>]*>/g, "")}`;
+            }
+          }
+
+          const rightAnswerText = q.type === "SHORT"
+            ? q.displayRightAnswer
+            : `گزینه ${fa(q.correctIndex + 1)}: ${q.options[q.correctIndex].replace(/<[^>]*>/g, "")}`;
+
+          const card = document.createElement("article");
+          card.className = `review-card verdict-${verdict}`;
+
+          card.innerHTML = `
+            <div class="review-head">
+              <div class="meta-tags">
+                <span class="chip chip-index">سوال ${fa(idx + 1)}</span>
+                <span class="chip chip-topic">${TOPIC_LABELS[q.topic] || q.topic}</span>
+                <span class="chip chip-type">${q.styleTag}</span>
+              </div>
+              <span class="verdict-pill ${verdict}">${verdictLabel}</span>
+            </div>
+
+            <div class="review-stem">${q.text}</div>
+            ${q.svg ? `<div class="chart-box" style="margin-bottom:14px;">${q.svg}</div>` : ""}
+
+            <div class="answer-grid">
+              <div class="answer-box">
+                <small>پاسخ شما</small>
+                <strong>${userAnswerText}</strong>
+              </div>
+              <div class="answer-box">
+                <small>پاسخ صحیح</small>
+                <strong style="color: var(--success);">${rightAnswerText}</strong>
+              </div>
+            </div>
+
+            <div class="explanation-box">
+              <strong>توضیح تشریحی</strong>
+              <div>${q.explanation}</div>
+            </div>
+          `;
+
+          dom.reviewListContainer.appendChild(card);
+        });
+
+        const total = state.questions.length;
+        const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        dom.statScore.textContent = `${fa(correctCount)} / ${fa(total)}`;
+        dom.statPercent.textContent = `${fa(pct)}٪`;
+        dom.statCorrect.textContent = fa(correctCount);
+        dom.statWrong.textContent = fa(wrongCount);
+        dom.statSkipped.textContent = fa(skippedCount);
+        dom.statDuration.textContent = formatClock(state.elapsedSeconds);
+        dom.reportSubtitleText.textContent = `بررسی کامل ${fa(total)} سوال آزمون فصل اول شیمی هشتم سمپاد همراه با راه‌حل تشریحی`;
+
+        switchScreen(dom.reportScreen);
+      }
+
+      dom.startExamBtn.addEventListener("click", startExam);
+
+      dom.restartExamBtn.addEventListener("click", () => {
+        clearInterval(state.timerId);
+        updateSuggestedTime(true);
+        switchScreen(dom.setupScreen);
+      });
+
+      // مقداردهی اولیه زمان پیشنهادی
+      updateSuggestedTime(true);
+    })();
+  </script>
+</body>
+</html>
